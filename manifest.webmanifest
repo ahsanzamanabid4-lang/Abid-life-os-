@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "ABID LIFE OS",
+  "short_name": "ABID LIFE OS",
+  "description": "পড়াশোনা, ফিটনেস, ফুটবল ও দৈনন্দিন লক্ষ্য পরিচালনার ব্যক্তিগত ড্যাশবোর্ড।",
+  "lang": "bn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0f",
+  "theme_color": "#0b0b0f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
