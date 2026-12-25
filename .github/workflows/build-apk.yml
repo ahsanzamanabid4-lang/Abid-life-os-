@@ -1,3 +1,4 @@
+
 name: Build ABID LIFE OS APK
 
 on:
@@ -25,9 +26,25 @@ jobs:
         run: |
           unzip -q ABID_LIFE_OS_Android15_Project.zip -d android-app
 
+      - name: Align Java and Kotlin JVM targets
+        run: |
+          cat > /tmp/align-jvm.gradle <<'EOF'
+          allprojects {
+            tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+              sourceCompatibility = '17'
+              targetCompatibility = '17'
+            }
+            tasks.configureEach { task ->
+              if (task.name.toLowerCase().contains('kotlin') && task.hasProperty('kotlinOptions')) {
+                task.kotlinOptions.jvmTarget = '17'
+              }
+            }
+          }
+          EOF
+
       - name: Build APK
         working-directory: android-app
-        run: gradle --no-daemon :app:assembleDebug
+        run: gradle --no-daemon --init-script /tmp/align-jvm.gradle :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
